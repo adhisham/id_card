@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Cyberpunk Core Palette ── */
+  --color-cyber-950: #03000f;
+  --color-cyber-900: #07010e;
+  --color-cyber-800: #0d0520;
+  --color-cyber-700: #120935;
+  --color-cyber-600: #1a0d48;
+
+  /* Neon Magenta / Pink */
+  --color-neon-pink: #ff007f;
+  --color-neon-pink-400: #ff3399;
+  --color-neon-pink-200: #ff80bf;
+
+  /* Electric Cyan / Teal */
+  --color-neon-cyan: #00f0ff;
+  --color-neon-cyan-400: #33f5ff;
+  --color-neon-cyan-200: #99faff;
+
+  /* Gold / Amber */
+  --color-neon-gold: #f4c430;
+  --color-neon-gold-400: #f7d060;
+
+  /* Terminal Green */
+  --color-terminal: #39ff14;
+  --color-terminal-400: #6aff47;
+
+  /* Text */
+  --color-ghost-white: #e8e8ff;
+  --color-ghost-dim: #7070a0;
+
+  /* Aliases for component usage */
+  --color-coral-500: #ff007f;
+  --color-coral-400: #ff3399;
+  --color-ocean-950: #03000f;
+  --color-ocean-900: #07010e;
+  --color-ocean-800: #0d0520;
+  --color-ocean-700: #120935;
+  --color-ocean-600: #1a0d48;
+  --color-sand-100: #e8e8ff;
+  --color-sand-200: #c0c0e0;
+  --color-gold: #f4c430;
+
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cyber-950);
+  color: var(--color-ghost-white);
+  font-family: var(--font-display), system-ui, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-neon-pink) 40%, transparent);
+  color: white;
+}
+
+/* ── Cyberpunk Grid Background ── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 0, 127, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Scanline Overlay ── */
+.scanline {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.015) 3px,
+    rgba(255, 255, 255, 0.015) 4px
+  );
+  pointer-events: none;
+}
+
+/* ── Glass Panel ── */
+.glass-panel {
+  background: rgba(7, 1, 14, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 0, 127, 0.25);
+  box-shadow:
+    0 0 24px rgba(255, 0, 127, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Neon Glow Text ── */
+.text-neon-pink {
+  color: var(--color-neon-pink);
+  text-shadow: 0 0 12px rgba(255, 0, 127, 0.8);
+}
+
+.text-neon-cyan {
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+}
+
+.text-gradient-cyber {
+  background: linear-gradient(135deg, #ff007f 0%, #00f0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Cyberpunk Border Glow ── */
+.border-neon-pink {
+  border-color: var(--color-neon-pink) !important;
+  box-shadow: 0 0 8px rgba(255, 0, 127, 0.4), inset 0 0 8px rgba(255, 0, 127, 0.05);
+}
+
+.border-neon-cyan {
+  border-color: var(--color-neon-cyan) !important;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.4), inset 0 0 8px rgba(0, 240, 255, 0.05);
+}
+
+/* ── Focus Rings ── */
+input:focus-visible,
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-neon-pink);
+  outline-offset: 2px;
+}
+
+/* ── Animations ── */
+@keyframes pulse-neon {
+  0%, 100% { opacity: 0.7; text-shadow: 0 0 8px rgba(255, 0, 127, 0.6); }
+  50% { opacity: 1; text-shadow: 0 0 24px rgba(255, 0, 127, 1), 0 0 48px rgba(255, 0, 127, 0.4); }
+}
+
+.pulse-neon {
+  animation: pulse-neon 2s ease-in-out infinite;
+}
+
+@keyframes pulse-cyan {
+  0%, 100% { text-shadow: 0 0 8px rgba(0, 240, 255, 0.6); }
+  50% { text-shadow: 0 0 24px rgba(0, 240, 255, 1), 0 0 48px rgba(0, 240, 255, 0.4); }
+}
+
+.pulse-cyan {
+  animation: pulse-cyan 2.5s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96%, 98% { opacity: 0.4; }
+  97%, 99% { opacity: 0.8; }
+}
+
+.flicker {
+  animation: flicker 6s infinite;
+}
+
+@keyframes scanline-move {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline-move::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(transparent 0%, rgba(255, 0, 127, 0.03) 50%, transparent 100%);
+  height: 200px;
+  animation: scanline-move 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shimmer-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-effect::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(0, 240, 255, 0.1) 20%,
+    rgba(255, 0, 127, 0.15) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer 3s infinite;
+}
+
+/* ── HUD Corner Decoration ── */
+.hud-corner {
+  position: relative;
+}
+
+.hud-corner::before,
+.hud-corner::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-neon-pink);
+  border-style: solid;
+}
+
+.hud-corner::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.hud-corner::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* ── Cyber Slider ── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
+input[type="range"]::-webkit-slider-track {
+  background: rgba(255, 0, 127, 0.15);
+  height: 4px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 0, 127, 0.3);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-neon-pink);
+  box-shadow: 0 0 8px rgba(255, 0, 127, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+input[type="range"]::-moz-range-track {
+  background: rgba(255, 0, 127, 0.15);
+  height: 4px;
+  border-radius: 2px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-neon-pink);
+  box-shadow: 0 0 8px rgba(255, 0, 127, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
